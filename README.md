@@ -1,29 +1,45 @@
+<a name="top"></a>
+
 # Azure CLI Commands Cheatsheet
 
 [![Microsoft Azure](https://custom-icon-badges.demolab.com/badge/Microsoft%20Azure-0089D6?logo=msazure&logoColor=white)](https://azure.microsoft.com/)
+![Cloud administration](https://img.shields.io/badge/Cloud%20administration-374B71?style=flat)
 
-This repository contains a collection of Azure CLI commands that I’ve found particularly useful as part of my learning process. I have grouped this into categories for easy reference.
+These are the Azure CLI commands I use when learning to manage subscriptions, inspect resources and work with Azure services. Choose a task below.
 
----
+**Quick Lookups** · [Access & Subscriptions](#access--subscriptions) · [Resource Inventory](#resource-inventory) · [Monitoring](#monitoring)
+
+> [!WARNING]
+> Check the tenant and subscription with `az account show` before making changes. Confirm the resource group, permissions and cost. Keep credentials and command output containing secrets private.
 
 ## Contents
+
+**Start Here**
 
 - [Management](#management)
 - [Access & Subscriptions](#access--subscriptions)
 - [Resource Inventory](#resource-inventory)
 - [Resource Groups](#resource-groups)
+
+**Identity and Permissions**
+
 - [Entra ID](#entra-id)
 - [Roles & RBAC](#roles--rbac)
+
+**Infrastructure**
+
 - [Virtual Machines](#virtual-machines)
 - [Networking](#networking)
 - [Storage](#storage)
-- [Key Vault](#keyvault)
-- [Azure Container Registry](#azure-container-registry-acr)
+- [Key Vault](#key-vault)
+
+**Apps and Monitoring**
+
+- [Azure Container Registry (ACR)](#azure-container-registry-acr)
 - [App Services](#app-services)
 - [Azure Kubernetes Service (AKS)](#azure-kubernetes-service-aks)
 - [Monitoring](#monitoring)
 
----
 
 ## Management
 
@@ -38,9 +54,7 @@ az upgrade
 az cache purge
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Access & Subscriptions
 
@@ -75,9 +89,7 @@ az configure --defaults group=<resource_group>
 az configure --defaults location=<location>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Resource Inventory
 
@@ -120,7 +132,7 @@ az resource delete \
   --resource-type <resource_type>
 ```
 
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Resource Groups
 
@@ -141,9 +153,7 @@ az group list \
 az group delete --name <resource_group> --yes --no-wait
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Entra ID
 
@@ -169,9 +179,7 @@ az ad group list --output table
 az ad group show --group <group_name> --output jsonc
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Roles & RBAC
 
@@ -194,9 +202,7 @@ az role assignment delete \
   --role "Contributor"
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Virtual Machines
 
@@ -225,9 +231,7 @@ az vm deallocate --name <vm_name> --resource-group <resource_group>
 az vm list-ip-addresses --name <vm_name> --output table
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Networking
 
@@ -257,9 +261,7 @@ az network nsg rule create \
   --access Allow
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Storage
 
@@ -287,11 +289,11 @@ az storage blob upload \
   --file <file_path>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+[↑ Back to Top](#top) · [Contents](#contents)
 
----
+<a name="keyvault"></a>
 
-## Keyvault
+## Key Vault
 
 ```bash
 # List Key Vaults
@@ -315,9 +317,7 @@ az keyvault secret show \
   --name <secret_name>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Azure Container Registry (ACR)
 
@@ -338,9 +338,7 @@ az acr login --name <acr_name>
 az acr repository list --name <acr_name> --output table
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## App Services
 
@@ -367,9 +365,7 @@ az webapp restart \
   --resource-group <resource_group>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Azure Kubernetes Service (AKS)
 
@@ -418,9 +414,7 @@ az aks upgrade \
   --kubernetes-version <version>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Monitoring
 
@@ -439,4 +433,4 @@ az monitor metrics list \
   --metric "Percentage CPU"
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+[↑ Back to Top](#top) · [Contents](#contents)
